@@ -1,0 +1,3471 @@
+[
+  {
+    "model_id": "llama-3.1-8b-instant",
+    "display_name": "Meta Llama 3.1 8B Instant",
+    "provider": "groq",
+    "category": "production",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "llama-3.1-8b-instant",
+        "display_name": "Meta Llama 3.1 8B Instant",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Capacity of a cache\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size in bytes of a cache block\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Must be uniform throughout the system\"\n      - \"Implementation-specific\"\n    textual_excerpt: \"the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n```",
+        "input_tokens": 925,
+        "output_tokens": 142,
+        "total_tokens": 1067,
+        "latency_seconds": 1.143,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY"
+        ],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "llama-3.1-8b-instant",
+        "display_name": "Meta Llama 3.1 8B Instant",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= ELEN\"\n      - \"Must be <= 65536\"\n    depends_on:\n      - \"V extension enabled\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN\"\n    spec_section: \"Vector Extension Parameters\"\n\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element that any operation can produce or consume\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= 8\"\n    textual_excerpt: \"ELEN must be a power of two and greater than or equal to 8\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 942,
+        "output_tokens": 205,
+        "total_tokens": 1147,
+        "latency_seconds": 0.656,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "llama-3.1-8b-instant",
+        "display_name": "Meta Llama 3.1 8B Instant",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: HSXLEN\n    description: \"Hypervisor Extension size\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be 32 or 64\"\n    textual_excerpt: \"When HSXLEN=32, the VSXL field does not exist\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n  - name: VSXL\n    description: \"WARL field controlling the effective XLEN for VS-mode\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Encoded in bits [6:5]\"\n    textual_excerpt: \"VSXL is encoded in bits [6:5]\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n```",
+        "input_tokens": 906,
+        "output_tokens": 160,
+        "total_tokens": 1066,
+        "latency_seconds": 0.681,
+        "error": null,
+        "extracted_params": [
+          "HSXLEN",
+          "VSXL"
+        ],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [
+          "HSXLEN",
+          "VSXL"
+        ],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "llama-3.1-8b-instant",
+        "display_name": "Meta Llama 3.1 8B Instant",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "parameters: []\n# No parameters were found in the provided specification text.",
+        "input_tokens": 924,
+        "output_tokens": 15,
+        "total_tokens": 939,
+        "latency_seconds": 1.766,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "llama-3.1-8b-instant",
+        "display_name": "Meta Llama 3.1 8B Instant",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Reset value of the mcause register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Implementation-defined\"\n      - \"Indicates the cause of the reset\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 896,
+        "output_tokens": 90,
+        "total_tokens": 986,
+        "latency_seconds": 0.64,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "llama-3.1-8b-instant",
+        "display_name": "Meta Llama 3.1 8B Instant",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: ASIDLEN\n    description: \"Width of the ASID field in the satp register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be between 0 and 16 inclusive\"\n    textual_excerpt: \"The ASID field of width ASIDLEN, which is implementation-defined and may be zero if ASIDs are not supported.\"\n    spec_section: \"Supervisor Extension – ASID\"\n```",
+        "input_tokens": 902,
+        "output_tokens": 99,
+        "total_tokens": 1001,
+        "latency_seconds": 0.69,
+        "error": null,
+        "extracted_params": [
+          "ASIDLEN"
+        ],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [
+          "ASIDLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.8333,
+      "avg_recall": 0.7778,
+      "avg_f1": 0.8,
+      "total_latency_seconds": 5.576,
+      "avg_latency_seconds": 0.929,
+      "total_input_tokens": 5495,
+      "total_output_tokens": 711,
+      "yaml_valid_rate": 1.0,
+      "error_count": 0,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "llama-3.3-70b-versatile",
+    "display_name": "Meta Llama 3.3 70B Versatile",
+    "provider": "groq",
+    "category": "production",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "llama-3.3-70b-versatile",
+        "display_name": "Meta Llama 3.3 70B Versatile",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Total size of the cache in bytes\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n  - name: CACHE_ORGANIZATION\n    description: \"Structural configuration of the cache\"\n    type: behavioral\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size in bytes of a cache block\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Must be uniform throughout the system\"\n      - \"Implementation-specific\"\n    textual_excerpt: \"the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n```",
+        "input_tokens": 925,
+        "output_tokens": 240,
+        "total_tokens": 1165,
+        "latency_seconds": 0.955,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "llama-3.3-70b-versatile",
+        "display_name": "Meta Llama 3.3 70B Versatile",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= ELEN\"\n      - \"Must be <= 65536\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN\"\n    spec_section: \"Vector Extension Parameters\"\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= 8\"\n    textual_excerpt: \"ELEN must be a power of two and greater than or equal to 8\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 942,
+        "output_tokens": 187,
+        "total_tokens": 1129,
+        "latency_seconds": 0.918,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "llama-3.3-70b-versatile",
+        "display_name": "Meta Llama 3.3 70B Versatile",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: HSXLEN\n    description: \"Length in bits of the hypervisor's X register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be either 32 or 64\"\n    textual_excerpt: \"When HSXLEN=32, the VSXL field does not exist. When HSXLEN=64, VSXL is encoded in bits [6:5]\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n```",
+        "input_tokens": 906,
+        "output_tokens": 107,
+        "total_tokens": 1013,
+        "latency_seconds": 1.295,
+        "error": null,
+        "extracted_params": [
+          "HSXLEN"
+        ],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [
+          "HSXLEN"
+        ],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "llama-3.3-70b-versatile",
+        "display_name": "Meta Llama 3.3 70B Versatile",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters: []\n```",
+        "input_tokens": 924,
+        "output_tokens": 8,
+        "total_tokens": 932,
+        "latency_seconds": 1.017,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "llama-3.3-70b-versatile",
+        "display_name": "Meta Llama 3.3 70B Versatile",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Reset value of the mcause register\"\n    type: numeric\n    category: implementation-defined\n    constraints:\n      - \"Should indicate the cause of the reset\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 896,
+        "output_tokens": 85,
+        "total_tokens": 981,
+        "latency_seconds": 1.815,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "llama-3.3-70b-versatile",
+        "display_name": "Meta Llama 3.3 70B Versatile",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: ASIDLEN\n    description: \"Width of the ASID field in the satp register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be between 0 and 16 inclusive\"\n    textual_excerpt: \"ASIDLEN, which is implementation-defined and may be zero if ASIDs are not supported\"\n    spec_section: \"Supervisor Extension – ASID\"\n```",
+        "input_tokens": 902,
+        "output_tokens": 93,
+        "total_tokens": 995,
+        "latency_seconds": 0.61,
+        "error": null,
+        "extracted_params": [
+          "ASIDLEN"
+        ],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [
+          "ASIDLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.8333,
+      "avg_recall": 0.8333,
+      "avg_f1": 0.8333,
+      "total_latency_seconds": 6.61,
+      "avg_latency_seconds": 1.102,
+      "total_input_tokens": 5495,
+      "total_output_tokens": 720,
+      "yaml_valid_rate": 1.0,
+      "error_count": 0,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "meta-llama/llama-guard-4-12b",
+    "display_name": "Meta Llama Guard 4 12B",
+    "provider": "groq",
+    "category": "production",
+    "notes": "Safety / content-moderation model; may not follow extraction prompts.",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "meta-llama/llama-guard-4-12b",
+        "display_name": "Meta Llama Guard 4 12B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0.42,
+        "error": "HTTP 400: {\"error\":{\"message\":\"`max_tokens` must be less than or equal to `1024`, the maximum value for `max_tokens` is less than the `context_window` for this model\",\"type\":\"invalid_request_error\",\"param\":\"max_tokens\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "meta-llama/llama-guard-4-12b",
+        "display_name": "Meta Llama Guard 4 12B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0.351,
+        "error": "HTTP 400: {\"error\":{\"message\":\"`max_tokens` must be less than or equal to `1024`, the maximum value for `max_tokens` is less than the `context_window` for this model\",\"type\":\"invalid_request_error\",\"param\":\"max_tokens\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "meta-llama/llama-guard-4-12b",
+        "display_name": "Meta Llama Guard 4 12B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0.359,
+        "error": "HTTP 400: {\"error\":{\"message\":\"`max_tokens` must be less than or equal to `1024`, the maximum value for `max_tokens` is less than the `context_window` for this model\",\"type\":\"invalid_request_error\",\"param\":\"max_tokens\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "meta-llama/llama-guard-4-12b",
+        "display_name": "Meta Llama Guard 4 12B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0.758,
+        "error": "HTTP 400: {\"error\":{\"message\":\"`max_tokens` must be less than or equal to `1024`, the maximum value for `max_tokens` is less than the `context_window` for this model\",\"type\":\"invalid_request_error\",\"param\":\"max_tokens\"}}\n",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "meta-llama/llama-guard-4-12b",
+        "display_name": "Meta Llama Guard 4 12B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0.872,
+        "error": "HTTP 400: {\"error\":{\"message\":\"`max_tokens` must be less than or equal to `1024`, the maximum value for `max_tokens` is less than the `context_window` for this model\",\"type\":\"invalid_request_error\",\"param\":\"max_tokens\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "meta-llama/llama-guard-4-12b",
+        "display_name": "Meta Llama Guard 4 12B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0.386,
+        "error": "HTTP 400: {\"error\":{\"message\":\"`max_tokens` must be less than or equal to `1024`, the maximum value for `max_tokens` is less than the `context_window` for this model\",\"type\":\"invalid_request_error\",\"param\":\"max_tokens\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.0,
+      "avg_recall": 0.0,
+      "avg_f1": 0.0,
+      "total_latency_seconds": 3.146,
+      "avg_latency_seconds": 0.524,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "yaml_valid_rate": 0.0,
+      "error_count": 6,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "openai/gpt-oss-120b",
+    "display_name": "OpenAI GPT OSS 120B",
+    "provider": "groq",
+    "category": "production",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "openai/gpt-oss-120b",
+        "display_name": "OpenAI GPT OSS 120B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Total capacity of a cache (e.g., in bytes or number of lines)\"\n    type: numeric\n    category: unnamed\n    constraints: []\n    textual_excerpt: \"The capacity and organization of a cache ... are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n\n  - name: CACHE_ORGANIZATION\n    description: \"Organization of a cache (e.g., associativity, number of sets, line layout)\"\n    type: numeric\n    category: unnamed\n    constraints: []\n    textual_excerpt: \"The capacity and organization of a cache ... are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size of a cache block\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Must be uniform throughout the system\"\n    textual_excerpt: \"the size of a cache block shall be uniform throughout the system\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n```",
+        "input_tokens": 966,
+        "output_tokens": 721,
+        "total_tokens": 1687,
+        "latency_seconds": 2.261,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "openai/gpt-oss-120b",
+        "display_name": "OpenAI GPT OSS 120B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of two\"\n      - \"Must be greater than or equal to ELEN\"\n      - \"Must be less than or equal to 2^16 bits\"\n    depends_on:\n      - \"ELEN value\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN. The specification sets an upper bound of 2^16 bits.\"\n    spec_section: \"Vector Extension Parameters\"\n\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element that any operation can produce or consume\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of two\"\n      - \"Must be greater than or equal to 8\"\n    textual_excerpt: \"ELEN is the maximum size in bits of a vector element that any operation can produce or consume. ELEN must be a power of two and greater than or equal to 8.\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 983,
+        "output_tokens": 642,
+        "total_tokens": 1625,
+        "latency_seconds": 2.192,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "openai/gpt-oss-120b",
+        "display_name": "OpenAI GPT OSS 120B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: VSXL\n    description: \"Controls the effective XLEN for VS-mode; value is a WARL field\"\n    type: enum\n    category: named\n    constraints:\n      - \"Field is present only when HSXLEN = 64\"\n      - \"Encoded in bits [6:5] of the hstatus register\"\n      - \"Written value may be any, but read value must be a legal XLEN for VS-mode\"\n    depends_on:\n      - \"HSXLEN = 64\"\n    textual_excerpt: \"When HSXLEN=64, VSXL is encoded in bits [6:5] and acts as a WARL field controlling the effective XLEN for VS-mode.\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n```",
+        "input_tokens": 947,
+        "output_tokens": 606,
+        "total_tokens": 1553,
+        "latency_seconds": 1.96,
+        "error": null,
+        "extracted_params": [
+          "VSXL"
+        ],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [
+          "VSXL"
+        ],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "openai/gpt-oss-120b",
+        "display_name": "OpenAI GPT OSS 120B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters: []\n```",
+        "input_tokens": 965,
+        "output_tokens": 154,
+        "total_tokens": 1119,
+        "latency_seconds": 1.168,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "openai/gpt-oss-120b",
+        "display_name": "OpenAI GPT OSS 120B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Reset value of the mcause CSR after a reset\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Implementation-defined\"\n      - \"Should indicate the cause of the reset (e.g., power‑on reset, watchdog timeout)\"\n      - \"Must correspond to a valid exception code representing a reset cause\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined.\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 937,
+        "output_tokens": 467,
+        "total_tokens": 1404,
+        "latency_seconds": 6.208,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "openai/gpt-oss-120b",
+        "display_name": "OpenAI GPT OSS 120B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: ASIDLEN\n    description: \"Width in bits of the ASID field in the satp register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Value may be zero if ASIDs are not supported\"\n      - \"If non‑zero, value must be between 1 and 16 inclusive\"\n    depends_on:\n      - \"ASIDs supported\"\n    textual_excerpt: \"The satp register contains the ASID field of width ASIDLEN, which is implementation-defined and may be zero if ASIDs are not supported. The implementation may support any ASIDLEN value between 0 and 16 inclusive.\"\n    spec_section: \"Supervisor Extension – ASID\"\n```",
+        "input_tokens": 943,
+        "output_tokens": 535,
+        "total_tokens": 1478,
+        "latency_seconds": 1.853,
+        "error": null,
+        "extracted_params": [
+          "ASIDLEN"
+        ],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [
+          "ASIDLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.8333,
+      "avg_recall": 0.8333,
+      "avg_f1": 0.8333,
+      "total_latency_seconds": 15.642,
+      "avg_latency_seconds": 2.607,
+      "total_input_tokens": 5741,
+      "total_output_tokens": 3125,
+      "yaml_valid_rate": 1.0,
+      "error_count": 0,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "openai/gpt-oss-20b",
+    "display_name": "OpenAI GPT OSS 20B",
+    "provider": "groq",
+    "category": "production",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "openai/gpt-oss-20b",
+        "display_name": "OpenAI GPT OSS 20B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Number of cache lines or total storage capacity of a cache\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache ... are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n\n  - name: CACHE_ORGANIZATION\n    description: \"Organization of a cache (e.g., set associativity, line size, etc.)\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache ... are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size of a cache block (cache line) in bytes\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Implementation-specific\"\n      - \"Uniform throughout the system in the initial set of CMO extensions\"\n    textual_excerpt: \"the size of a cache block are both implementation-specific ... In the initial set of CMO extensions, the size of a cache block shall be uniform throughout the system.\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n```",
+        "input_tokens": 966,
+        "output_tokens": 1454,
+        "total_tokens": 2420,
+        "latency_seconds": 2.45,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "openai/gpt-oss-20b",
+        "display_name": "OpenAI GPT OSS 20B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of two\"\n      - \"Must be >= ELEN\"\n      - \"Must be <= 65536\"\n    depends_on:\n      - \"ELEN defined\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN. The specification sets an upper bound of 2^16 bits.\"\n    spec_section: \"Vector Extension Parameters\"\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element that any operation can produce or consume\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of two\"\n      - \"Must be >= 8\"\n    textual_excerpt: \"ELEN must be a power of two and greater than or equal to 8.\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 983,
+        "output_tokens": 861,
+        "total_tokens": 1844,
+        "latency_seconds": 2.751,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "openai/gpt-oss-20b",
+        "display_name": "OpenAI GPT OSS 20B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: VSXL\n    description: \"WARL field controlling the effective XLEN for VS-mode\"\n    type: enum\n    category: configuration_dependent\n    constraints:\n      - \"Only present when HSXLEN=64\"\n      - \"Encoded in bits [6:5]\"\n      - \"Controls effective XLEN for VS-mode\"\n      - \"WARL field\"\n    depends_on:\n      - \"HSXLEN=64\"\n    textual_excerpt: \"When HSXLEN=32, the VSXL field does not exist. When HSXLEN=64, VSXL is encoded in bits [6:5] and acts as a WARL field controlling the effective XLEN for VS-mode.\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n```",
+        "input_tokens": 947,
+        "output_tokens": 982,
+        "total_tokens": 1929,
+        "latency_seconds": 3.971,
+        "error": null,
+        "extracted_params": [
+          "VSXL"
+        ],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [
+          "VSXL"
+        ],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "openai/gpt-oss-20b",
+        "display_name": "OpenAI GPT OSS 20B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters: []\n```",
+        "input_tokens": 965,
+        "output_tokens": 212,
+        "total_tokens": 1177,
+        "latency_seconds": 1.122,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "openai/gpt-oss-20b",
+        "display_name": "OpenAI GPT OSS 20B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: MCause_RESET_VALUE\n    description: \"Reset value of the mcause register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Implementation-defined\"\n      - \"Should indicate the cause of the reset (e.g., power-on reset, watchdog timeout)\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined. While the value is implementation-specific, it should indicate the cause of the reset (e.g., power-on reset, watchdog timeout).\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 937,
+        "output_tokens": 724,
+        "total_tokens": 1661,
+        "latency_seconds": 3.062,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "openai/gpt-oss-20b",
+        "display_name": "OpenAI GPT OSS 20B",
+        "provider": "groq",
+        "category": "production",
+        "response_text": "```yaml\nparameters:\n  - name: ASIDLEN\n    description: \"Width of the ASID field in the satp register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be between 0 and 16 inclusive\"\n      - \"May be zero if ASIDs are not supported\"\n    depends_on:\n      - \"ASIDs not supported\"\n    textual_excerpt: \"The satp register contains the ASID field of width ASIDLEN, which is implementation-defined and may be zero if ASIDs are not supported. The implementation may support any ASIDLEN value between 0 and 16 inclusive.\"\n    spec_section: \"Supervisor Extension – ASID\"\n```",
+        "input_tokens": 943,
+        "output_tokens": 669,
+        "total_tokens": 1612,
+        "latency_seconds": 1.703,
+        "error": null,
+        "extracted_params": [
+          "ASIDLEN"
+        ],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [
+          "ASIDLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.8333,
+      "avg_recall": 0.8333,
+      "avg_f1": 0.8333,
+      "total_latency_seconds": 15.059,
+      "avg_latency_seconds": 2.51,
+      "total_input_tokens": 5741,
+      "total_output_tokens": 4902,
+      "yaml_valid_rate": 1.0,
+      "error_count": 0,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "groq/compound",
+    "display_name": "Groq Compound",
+    "provider": "groq",
+    "category": "system",
+    "notes": "Agentic system with web search / code execution tools.",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "groq/compound",
+        "display_name": "Groq Compound",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Capacity of a cache in bytes\"\n    type: numeric\n    category: unnamed\n    textual_excerpt: \"The capacity and organization of a cache and the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n\n  - name: CACHE_ORGANIZATION\n    description: \"Organization of a cache\"\n    type: behavioral\n    category: unnamed\n    textual_excerpt: \"The capacity and organization of a cache and the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size of a cache block in bytes\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Must be uniform throughout the system\"\n    textual_excerpt: \"The capacity and organization of a cache and the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n```",
+        "input_tokens": 4196,
+        "output_tokens": 1196,
+        "total_tokens": 5392,
+        "latency_seconds": 8.499,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "groq/compound",
+        "display_name": "Groq Compound",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= ELEN\"\n      - \"Must be <= 65536\"\n    depends_on:\n      - \"ELEN\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN. The specification sets an upper bound of 2^16 bits.\"\n    spec_section: \"Vector Extension Parameters\"\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element that any operation can produce or consume\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= 8\"\n    textual_excerpt: \"ELEN must be a power of two and greater than or equal to 8.\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 5856,
+        "output_tokens": 1610,
+        "total_tokens": 7466,
+        "latency_seconds": 19.739,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "groq/compound",
+        "display_name": "Groq Compound",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: VSXL\n    description: \"Controls the effective XLEN for VS-mode\"\n    type: behavioral\n    category: named\n    constraints:\n      - \"Exists only when HSXLEN=64\"\n      - \"Encoded in bits [6:5] when HSXLEN=64\"\n      - \"Acts as a WARL (Write-Any-Read-Legal) field\"\n    depends_on:\n      - \"HSXLEN\"\n    textual_excerpt: \"When HSXLEN=64, VSXL is encoded in bits [6:5] and acts as a WARL field controlling the effective XLEN for VS-mode.\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n```",
+        "input_tokens": 3871,
+        "output_tokens": 642,
+        "total_tokens": 4513,
+        "latency_seconds": 10.667,
+        "error": null,
+        "extracted_params": [
+          "VSXL"
+        ],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [
+          "VSXL"
+        ],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "groq/compound",
+        "display_name": "Groq Compound",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters: []\n```",
+        "input_tokens": 3776,
+        "output_tokens": 308,
+        "total_tokens": 4084,
+        "latency_seconds": 9.436,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "groq/compound",
+        "display_name": "Groq Compound",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Reset value of the mcause register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must indicate the cause of the reset\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 3801,
+        "output_tokens": 543,
+        "total_tokens": 4344,
+        "latency_seconds": 10.643,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "groq/compound",
+        "display_name": "Groq Compound",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: ASIDLEN\n    description: \"Width of the ASID field in bits\"\n    type: numeric\n    category: named\n    constraints:\n      - \"May be zero if ASIDs are not supported\"\n      - \"Must be between 0 and 16 inclusive\"\n    textual_excerpt: \"The ASID field of width ASIDLEN, which is implementation-defined and may be zero if ASIDs are not supported\"\n    spec_section: \"Supervisor Extension – ASID\"\n```",
+        "input_tokens": 3859,
+        "output_tokens": 577,
+        "total_tokens": 4436,
+        "latency_seconds": 10.146,
+        "error": null,
+        "extracted_params": [
+          "ASIDLEN"
+        ],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [
+          "ASIDLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.8333,
+      "avg_recall": 0.8333,
+      "avg_f1": 0.8333,
+      "total_latency_seconds": 69.13,
+      "avg_latency_seconds": 11.522,
+      "total_input_tokens": 25359,
+      "total_output_tokens": 4876,
+      "yaml_valid_rate": 1.0,
+      "error_count": 0,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "groq/compound-mini",
+    "display_name": "Groq Compound Mini",
+    "provider": "groq",
+    "category": "system",
+    "notes": "Agentic system (mini) with web search / code execution tools.",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "groq/compound-mini",
+        "display_name": "Groq Compound Mini",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Total capacity of a cache (e.g., size in bytes or number of lines)\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity ... of a cache ... are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n\n  - name: CACHE_ORGANIZATION\n    description: \"Organization of a cache (e.g., direct-mapped, set-associative, fully associative)\"\n    type: enum\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The ... organization of a cache ... are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size of a cache block in bytes\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n```\n",
+        "input_tokens": 2224,
+        "output_tokens": 827,
+        "total_tokens": 3051,
+        "latency_seconds": 6.506,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "groq/compound-mini",
+        "display_name": "Groq Compound Mini",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= ELEN\"\n      - \"Must be <= 65536\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN. The specification sets an upper bound of 2^16 bits.\"\n    spec_section: \"Vector Extension Parameters\"\n\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element that any operation can produce or consume\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= 8\"\n    textual_excerpt: \"ELEN must be a power of two and greater than or equal to 8.\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 2258,
+        "output_tokens": 917,
+        "total_tokens": 3175,
+        "latency_seconds": 4.988,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "groq/compound-mini",
+        "display_name": "Groq Compound Mini",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: VSXL\n    description: \"Controls the effective XLEN for VS-mode; a WARL field encoding the VS-mode XLEN\"\n    type: enum\n    category: named\n    constraints:\n      - \"Only present when HSXLEN = 64\"\n      - \"Encoded in bits [6:5] of the instruction\"\n      - \"Values are implementation-defined (WARL) but must represent a legal XLEN for VS-mode\"\n    depends_on:\n      - \"HSXLEN = 64\"\n    textual_excerpt: \"When HSXLEN=64, VSXL is encoded in bits [6:5] and acts as a WARL field controlling the effective XLEN for VS-mode.\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n```",
+        "input_tokens": 2186,
+        "output_tokens": 724,
+        "total_tokens": 2910,
+        "latency_seconds": 3.426,
+        "error": null,
+        "extracted_params": [
+          "VSXL"
+        ],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [
+          "VSXL"
+        ],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "groq/compound-mini",
+        "display_name": "Groq Compound Mini",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters: []\n```",
+        "input_tokens": 2222,
+        "output_tokens": 76,
+        "total_tokens": 2298,
+        "latency_seconds": 1.274,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "groq/compound-mini",
+        "display_name": "Groq Compound Mini",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Reset value of the mcause CSR indicating the cause of a reset\"\n    type: enum\n    category: named\n    constraints:\n      - \"Implementation-defined value\"\n      - \"Should indicate the cause of the reset (e.g., power‑on reset, watchdog timeout)\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined. While the value is implementation-specific, it should indicate the cause of the reset (e.g., power-on reset, watchdog timeout).\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 2166,
+        "output_tokens": 664,
+        "total_tokens": 2830,
+        "latency_seconds": 3.256,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "groq/compound-mini",
+        "display_name": "Groq Compound Mini",
+        "provider": "groq",
+        "category": "system",
+        "response_text": "```yaml\nparameters:\n  - name: ASIDLEN\n    description: \"Width (in bits) of the ASID field in the satp register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"May be zero if ASIDs are not supported\"\n      - \"May be any integer value between 0 and 16 inclusive\"\n    depends_on:\n      - \"ASIDs not supported\"\n    textual_excerpt: \"The satp register contains the ASID field of width ASIDLEN, which is implementation-defined and may be zero if ASIDs are not supported. The implementation may support any ASIDLEN value between 0 and 16 inclusive.\"\n    spec_section: \"Supervisor Extension – ASID\"\n```",
+        "input_tokens": 2178,
+        "output_tokens": 832,
+        "total_tokens": 3010,
+        "latency_seconds": 3.369,
+        "error": null,
+        "extracted_params": [
+          "ASIDLEN"
+        ],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [
+          "ASIDLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.8333,
+      "avg_recall": 0.8333,
+      "avg_f1": 0.8333,
+      "total_latency_seconds": 22.819,
+      "avg_latency_seconds": 3.803,
+      "total_input_tokens": 13234,
+      "total_output_tokens": 4040,
+      "yaml_valid_rate": 1.0,
+      "error_count": 0,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+    "display_name": "Meta Llama 4 Maverick 17B 128E",
+    "provider": "groq",
+    "category": "preview",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "display_name": "Meta Llama 4 Maverick 17B 128E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Total capacity of a cache\"\n    type: numeric\n    category: unnamed\n    constraints: []\n    textual_excerpt: \"The capacity and organization of a cache... are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n  - name: CACHE_ORGANIZATION\n    description: \"Organization/structure of a cache\"\n    type: behavioral\n    category: unnamed\n    constraints: []\n    textual_excerpt: \"The capacity and organization of a cache... are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size of a cache block\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Uniform throughout the system\"\n    textual_excerpt: \"the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations (Privileged Spec 19.3.1)\"\n```",
+        "input_tokens": 903,
+        "output_tokens": 223,
+        "total_tokens": 1126,
+        "latency_seconds": 1.193,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "display_name": "Meta Llama 4 Maverick 17B 128E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= ELEN\"\n      - \"Must be <= 65536\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN. The specification sets an upper bound of 2^16 bits.\"\n    spec_section: \"Vector Extension Parameters\"\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= 8\"\n    textual_excerpt: \"ELEN must be a power of two and greater than or equal to 8.\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 920,
+        "output_tokens": 202,
+        "total_tokens": 1122,
+        "latency_seconds": 1.308,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "display_name": "Meta Llama 4 Maverick 17B 128E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: HSXLEN\n    description: \"Width of registers in hypervisor mode\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be either 32 or 64\"\n    textual_excerpt: \"When HSXLEN=32, the VSXL field does not exist. When HSXLEN=64, VSXL is encoded in bits [6:5]\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n  - name: VSXL\n    description: \"Effective XLEN for VS-mode when HSXLEN=64\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Encoded in bits [6:5] when HSXLEN=64\"\n      - \"WARL field\"\n    depends_on:\n      - \"HSXLEN = 64\"\n    textual_excerpt: \"When HSXLEN=64, VSXL is encoded in bits [6:5] and acts as a WARL field controlling the effective XLEN for VS-mode.\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n```",
+        "input_tokens": 884,
+        "output_tokens": 233,
+        "total_tokens": 1117,
+        "latency_seconds": 1.431,
+        "error": null,
+        "extracted_params": [
+          "HSXLEN",
+          "VSXL"
+        ],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [
+          "HSXLEN",
+          "VSXL"
+        ],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "display_name": "Meta Llama 4 Maverick 17B 128E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters: []\n```",
+        "input_tokens": 901,
+        "output_tokens": 8,
+        "total_tokens": 909,
+        "latency_seconds": 0.861,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "display_name": "Meta Llama 4 Maverick 17B 128E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Reset value of the mcause register indicating the cause of reset\"\n    type: behavioral\n    category: unnamed\n    constraints:\n      - \"Should indicate the cause of the reset\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined. While the value is implementation-specific, it should indicate the cause of the reset\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 874,
+        "output_tokens": 105,
+        "total_tokens": 979,
+        "latency_seconds": 1.082,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "meta-llama/llama-4-maverick-17b-128e-instruct",
+        "display_name": "Meta Llama 4 Maverick 17B 128E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: ASIDLEN\n    description: \"Width of the ASID field in satp register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Between 0 and 16 inclusive\"\n    textual_excerpt: \"The ASID field of width ASIDLEN, which is implementation-defined and may be zero if ASIDs are not supported.\"\n    spec_section: \"Supervisor Extension – ASID\"\n```",
+        "input_tokens": 880,
+        "output_tokens": 96,
+        "total_tokens": 976,
+        "latency_seconds": 0.968,
+        "error": null,
+        "extracted_params": [
+          "ASIDLEN"
+        ],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [
+          "ASIDLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.8333,
+      "avg_recall": 0.8333,
+      "avg_f1": 0.8333,
+      "total_latency_seconds": 6.843,
+      "avg_latency_seconds": 1.141,
+      "total_input_tokens": 5362,
+      "total_output_tokens": 867,
+      "yaml_valid_rate": 1.0,
+      "error_count": 0,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "display_name": "Meta Llama 4 Scout 17B 16E",
+    "provider": "groq",
+    "category": "preview",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "display_name": "Meta Llama 4 Scout 17B 16E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size in bytes of a cache block\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Must be uniform throughout the system\"\n      - \"Must be naturally aligned power of 2\"\n    textual_excerpt: \"the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n  - name: CACHE_CAPACITY\n    description: \"Capacity of a cache\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n  - name: CACHE_ORGANIZATION\n    description: \"Organization of a cache\"\n    type: behavioral\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n```",
+        "input_tokens": 903,
+        "output_tokens": 215,
+        "total_tokens": 1118,
+        "latency_seconds": 2.373,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "display_name": "Meta Llama 4 Scout 17B 16E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 1.766,
+        "error": "HTTP 503: {\"error\":{\"message\":\"meta-llama/llama-4-scout-17b-16e-instruct is currently over capacity. Please try again and back off exponentially. Visit https://groqstatus.com to see if there is an active incident.\",\"type\":\"internal_server_error\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "display_name": "Meta Llama 4 Scout 17B 16E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 1.743,
+        "error": "HTTP 503: {\"error\":{\"message\":\"meta-llama/llama-4-scout-17b-16e-instruct is currently over capacity. Please try again and back off exponentially. Visit https://groqstatus.com to see if there is an active incident.\",\"type\":\"internal_server_error\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "display_name": "Meta Llama 4 Scout 17B 16E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 1.732,
+        "error": "HTTP 503: {\"error\":{\"message\":\"meta-llama/llama-4-scout-17b-16e-instruct is currently over capacity. Please try again and back off exponentially. Visit https://groqstatus.com to see if there is an active incident.\",\"type\":\"internal_server_error\"}}\n",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "display_name": "Meta Llama 4 Scout 17B 16E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Reset value of the mcause register\"\n    type: behavioral\n    category: named\n    constraints:\n      - \"Must indicate the cause of the reset\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 874,
+        "output_tokens": 85,
+        "total_tokens": 959,
+        "latency_seconds": 1.852,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "display_name": "Meta Llama 4 Scout 17B 16E",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 2.968,
+        "error": "HTTP 503: {\"error\":{\"message\":\"meta-llama/llama-4-scout-17b-16e-instruct is currently over capacity. Please try again and back off exponentially. Visit https://groqstatus.com to see if there is an active incident.\",\"type\":\"internal_server_error\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.3333,
+      "avg_recall": 0.3333,
+      "avg_f1": 0.3333,
+      "total_latency_seconds": 12.434,
+      "avg_latency_seconds": 2.072,
+      "total_input_tokens": 1777,
+      "total_output_tokens": 300,
+      "yaml_valid_rate": 0.3333,
+      "error_count": 4,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "moonshotai/kimi-k2-instruct-0905",
+    "display_name": "Moonshot AI Kimi K2",
+    "provider": "groq",
+    "category": "preview",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "moonshotai/kimi-k2-instruct-0905",
+        "display_name": "Moonshot AI Kimi K2",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Total capacity of a cache\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity ... of a cache ... are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n  - name: CACHE_ORGANIZATION\n    description: \"Organization structure of a cache (e.g., associativity, sets)\"\n    type: behavioral\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The ... organization of a cache ... are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size in bytes of a cache block\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Must be uniform throughout the system\"\n      - \"Implementation-specific\"\n    textual_excerpt: \"the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n```",
+        "input_tokens": 900,
+        "output_tokens": 218,
+        "total_tokens": 1118,
+        "latency_seconds": 1.816,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "moonshotai/kimi-k2-instruct-0905",
+        "display_name": "Moonshot AI Kimi K2",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= ELEN\"\n      - \"Must be <= 65536\"\n    depends_on:\n      - \"V extension enabled\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN. The specification sets an upper bound of 2^16 bits.\"\n    spec_section: \"Vector Extension Parameters\"\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element that any operation can produce or consume\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= 8\"\n    depends_on:\n      - \"V extension enabled\"\n    textual_excerpt: \"ELEN is the maximum size in bits of a vector element that any operation can produce or consume. ELEN must be a power of two and greater than or equal to 8.\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 918,
+        "output_tokens": 251,
+        "total_tokens": 1169,
+        "latency_seconds": 1.593,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "moonshotai/kimi-k2-instruct-0905",
+        "display_name": "Moonshot AI Kimi K2",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters: []\n```",
+        "input_tokens": 882,
+        "output_tokens": 8,
+        "total_tokens": 890,
+        "latency_seconds": 1.205,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "moonshotai/kimi-k2-instruct-0905",
+        "display_name": "Moonshot AI Kimi K2",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters: []\n```",
+        "input_tokens": 900,
+        "output_tokens": 8,
+        "total_tokens": 908,
+        "latency_seconds": 1.083,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "moonshotai/kimi-k2-instruct-0905",
+        "display_name": "Moonshot AI Kimi K2",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Value of mcause register after reset\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Must indicate reset cause\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 872,
+        "output_tokens": 81,
+        "total_tokens": 953,
+        "latency_seconds": 1.268,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "moonshotai/kimi-k2-instruct-0905",
+        "display_name": "Moonshot AI Kimi K2",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "```yaml\nparameters:\n  - name: ASIDLEN\n    description: \"Width in bits of the ASID field in the satp register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be between 0 and 16 inclusive\"\n    textual_excerpt: \"The satp register contains the ASID field of width ASIDLEN, which is implementation-defined and may be zero if ASIDs are not supported. The implementation may support any ASIDLEN value between 0 and 16 inclusive.\"\n    spec_section: \"Supervisor Extension – ASID\"\n```",
+        "input_tokens": 878,
+        "output_tokens": 124,
+        "total_tokens": 1002,
+        "latency_seconds": 1.426,
+        "error": null,
+        "extracted_params": [
+          "ASIDLEN"
+        ],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [
+          "ASIDLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.8333,
+      "avg_recall": 0.8333,
+      "avg_f1": 0.8333,
+      "total_latency_seconds": 8.391,
+      "avg_latency_seconds": 1.399,
+      "total_input_tokens": 5350,
+      "total_output_tokens": 690,
+      "yaml_valid_rate": 1.0,
+      "error_count": 0,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "qwen/qwen3-32b",
+    "display_name": "Alibaba Cloud Qwen3 32B",
+    "provider": "groq",
+    "category": "preview",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "qwen/qwen3-32b",
+        "display_name": "Alibaba Cloud Qwen3 32B",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "<think>\nOkay, let's tackle this. The user provided a specification text about cache management operations. I need to extract architectural parameters from it.\n\nFirst, the key part is the sentence: \"The capacity and organization of a cache and the size of a cache block are both implementation-specific...\" The trigger words here are \"implementation-specific,\" which indicate parameters. \n\nSo, the first parameter is the capacity of the cache. The description would be about how much the cache can hold. The type is numeric since it's a number. It's unnamed because the spec doesn't give it a name, just refers to it generally. Constraints might include being implementation-specific, but the text doesn't specify other constraints like min or max, so maybe just note that it's implementation-specific. The section is Cache Management Operations.\n\nNext, the organization of the cache. That's another parameter. The type here is a bit tricky. Organization could refer to things like direct-mapped, set-associative, etc., which are categorical. So maybe enum type. But the text doesn't list possible values, so maybe just call it behavioral or enum. Since it's implementation-specific, the type might be behavioral. But the example given in the user's examples had an unnamed parameter with numeric type for cache block size. Wait, the text says \"size of a cache block are both implementation-specific.\" So the size is a numeric parameter. But in the user's example, they created a parameter for cache block size. Let me check the example again.\n\nIn Example 2, the input was about cache block size being implementation-specific, and the output was an unnamed parameter with numeric type. So for the capacity and organization here, I need to create two separate parameters. \n\nCapacity is numeric. Organization is more about how the cache is structured, which might be an enum (like direct-mapped, set-associative, etc.), but since the spec doesn't list possible values, maybe it's better to categorize it as behavioral. However, the user's examples don't have a behavioral type for such cases. Wait, in the examples, the user included a type as behavioral when the parameter is about behavior. For example, if the parameter is about how something is handled, not a value. But here, the organization is a structural aspect. Hmm.\n\nWait, the user's example for cache block size is numeric. So for capacity, that's numeric. For organization, perhaps it's a behavioral parameter because it's about the structure, which isn't a number but a design choice. But the user's examples don't have a behavioral type for that. Let me check the user's schema again. The types are numeric, boolean, enum, range, behavioral. So if the parameter is about the structure (like organization), which isn't a number, boolean, or enum, but a design choice, maybe it's behavioral. But the user's example for cache block size is numeric. So perhaps the organization is a behavioral parameter.\n\nWait, but the user's example 2 for cache block size is an unnamed numeric parameter. So for capacity, same approach. For organization, perhaps it's a behavioral parameter. But the user's examples don't have a behavioral type for structural parameters. Maybe the user considers organization as an enum, even if not specified. Alternatively, maybe the user would categorize it as behavioral. Let me think. The user's example for VLEN is numeric. So for capacity, numeric. For organization, maybe it's a behavioral parameter because it's about how the cache is organized, not a numerical value. But the user's examples don't have a behavioral type for that. Wait, looking back at the user's examples, the third example was a negative case. The user's example 2 is about cache block size being implementation-specific, and the output is a numeric parameter. So for capacity and organization, perhaps two parameters: one numeric (capacity) and another behavioral (organization). \n\nBut the user's schema allows for behavioral type. So for the organization, the type would be behavioral. The constraints would be that it's implementation-specific. The textual excerpt is the same sentence. The section is Cache Management Operations. \n\nSo, the parameters would be:\n\n1. CACHE_CAPACITY: numeric, unnamed, implementation-specific.\n2. CACHE_ORGANIZATION: behavioral, unnamed, implementation-specific.\n\nBut wait, the user's example 2 for cache block size is named as CACHE_BLOCK_SIZE. So following that, maybe the capacity is named as CACHE_CAPACITY. Similarly, the organization could be named as CACHE_ORGANIZATION. \n\nSo, the YAML would have two entries. Let me check the original text again. The text says \"capacity and organization of a cache and the size of a cache block are both implementation-specific.\" So the size is another parameter. Wait, the user's input text mentions capacity, organization, and size. Wait, the original text says \"capacity and organization of a cache and the size of a cache block are both implementation-specific.\" So the size of the cache block is a separate parameter. But in the user's input, the example given in the problem is about the initial set of CMO extensions where the size is uniform. But the user's task is to extract parameters from the provided text. \n\nWait, the user's input text is: \n\n\"The capacity and organization of a cache and the size of a cache block are both implementation-specific, and the execution environment provides software a means to discover information about the caches and cache blocks in a system. In the initial set of CMO extensions, the size of a cache block shall be uniform throughout the system.\"\n\nSo the first part mentions three things: capacity, organization, and size of a cache block. All three are implementation-specific. But the second sentence says that in the initial CMO extensions, the size is uniform. So the size is a parameter, but in some cases, it's fixed. However, the first part says it's implementation-specific. So the size of the cache block is a parameter. \n\nWait, the user's example 2 was about cache block size, and the output was a parameter. So in the current input text, there are three parameters: capacity, organization, and size of cache block. But the second sentence says that in the initial CMO extensions, the size is uniform. So the size is still implementation-specific, but in the initial set, it's uniform. So the parameter for size is still present, but with a constraint that in some cases it's uniform. \n\nSo, the parameters to extract are:\n\n1. Cache capacity (numeric, unnamed)\n2. Cache organization (behavioral or enum, unnamed)\n3. Cache block size (numeric, unnamed)\n\nBut the user's input text says \"the size of a cache block are both implementation-specific.\" So the size is a parameter. The second sentence says that in the initial CMO extensions, the size is uniform. So the size is a parameter, but with a constraint that in some cases it's uniform. So the constraints for the size parameter would include that in the initial CMO extensions, it's uniform. \n\nSo, the parameters would be:\n\n- CACHE_CAPACITY: numeric, unnamed, implementation-specific.\n- CACHE_ORGANIZATION: behavioral or enum, unnamed, implementation-specific.\n- CACHE_BLOCK_SIZE: numeric, unnamed, implementation-specific, with a constraint that in initial CMO, it's uniform.\n\nBut the user's example 2 had only the cache block size. So in this case, the user's input text mentions all three. Let me check the original text again. The first sentence says capacity, organization, and size of cache block are implementation-specific. So three parameters. The second sentence adds a constraint on the size in the initial CMO. \n\nSo, the parameters are:\n\n1. Cache capacity (numeric)\n2. Cache organization (behavioral or enum)\n3. Cache block size (numeric)\n\nEach with their own constraints.\n\nSo, the YAML would have three entries. Let's structure them.\n\nFor cache capacity:\n\nname: CACHE_CAPACITY\ndescription: \"Capacity of the cache\"\ntype: numeric\ncategory: unnamed\nconstraints: [\"Implementation-specific\"]\ntextual_excerpt: \"The capacity and organization of a cache and the size of a cache block are both implementation-specific\"\nspec_section: \"Cache Management Operations\"\n\nFor cache organization:\n\nname: CACHE_ORGANIZATION\ndescription: \"Organization of the cache\"\ntype: behavioral\ncategory: unnamed\nconstraints: [\"Implementation-specific\"]\ntextual_excerpt: same as above\nspec_section: same\n\nFor cache block size:\n\nname: CACHE_BLOCK_SIZE\ndescription: \"Size of a cache block\"\ntype: numeric\ncategory: unnamed\nconstraints: [\"Implementation-specific\", \"Uniform throughout the system in initial CMO extensions\"]\ntextual_excerpt: \"the size of a cache block are both implementation-specific... the size of a cache block shall be uniform throughout the system.\"\nspec_section: same\n\nSo, the user's input text mentions all three parameters. The user's example 2 was about cache block size. So in this case, all three are parameters. \n\nTherefore, the YAML output should include all three parameters. Each with their respective details.\n</think>\n\n```yaml\nparameters:\n  - name: CACHE_CAPACITY\n    description: \"Total storage capacity of the cache\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache and the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n  - name: CACHE_ORGANIZATION\n    description: \"Structural organization of the cache (e.g., direct-mapped, set-associative)\"\n    type: behavioral\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n    textual_excerpt: \"The capacity and organization of a cache and the size of a cache block are both implementation-specific\"\n    spec_section: \"Cache Management Operations\"\n  - name: CACHE_BLOCK_SIZE\n    description: \"Size in bytes of a cache block\"\n    type: numeric\n    category: unnamed\n    constraints:\n      - \"Implementation-specific\"\n      - \"Uniform throughout the system in initial CMO extensions\"\n    textual_excerpt: \"the size of a cache block are both implementation-specific... the size of a cache block shall be uniform throughout the system\"\n    spec_section: \"Cache Management Operations\"\n```",
+        "input_tokens": 913,
+        "output_tokens": 2125,
+        "total_tokens": 3038,
+        "latency_seconds": 5.389,
+        "error": null,
+        "extracted_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "qwen/qwen3-32b",
+        "display_name": "Alibaba Cloud Qwen3 32B",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "<think>\nOkay, let's tackle this. The user provided a specification text about the Vector Extension Parameters in RISC-V. I need to extract all architectural parameters based on the guidelines.\n\nFirst, I'll read through the text. The key parts mention VLEN and ELEN. The text says VLEN must be a power of two, at least ELEN, and up to 2^16. ELEN is also a power of two and at least 8. \n\nLooking for trigger keywords: \"must be\" is there, but wait, the user's trigger keywords include \"must be\" only if it's part of a parameter's constraints. Wait, the trigger keywords listed are \"may\", \"might\", \"should\", \"could\", \"optional\", etc. But the user also mentioned that parameters are indicated by implementation-defined or optional. However, in the examples, even when \"must be\" is present, like in the first example, it's considered a constraint. So maybe \"must be\" here refers to constraints, not the parameter's variability.\n\nWait, the definition of an architectural parameter is that it's allowed to vary between implementations. So if the spec says \"must be\", that's a fixed requirement, not a parameter. But in the example 1, the input says \"VLEN must be a power of two...\" and the output includes VLEN as a parameter. Hmm. Wait, in example 1, the input says \"VLEN must be a power of two and must be ≥ ELEN. Upper bound 2^16.\" But the output for VLEN is a parameter. How does that fit?\n\nAh, because even though there are constraints (must be power of two, etc.), VLEN itself is a parameter that can vary between implementations. The \"must be\" refers to the constraints on the parameter, not that the parameter is fixed. So in the given text, VLEN is a parameter that implementations can choose, but it has to meet those constraints. Similarly for ELEN.\n\nSo in the provided text, VLEN is a named parameter (since it's explicitly named) with constraints. ELEN is also a named parameter. Let's check the text again. The text says \"ELEN is the maximum size...\" and \"ELEN must be a power of two and greater than or equal to 8.\" So ELEN is another parameter that can vary but must meet those constraints.\n\nWait, but the user's instruction says to exclude fixed architectural constants. Are VLEN and ELEN fixed? No, because the text says \"VLEN must be...\" but that's the constraint. The actual value can vary as long as it meets those constraints. So both VLEN and ELEN are parameters.\n\nNow, the user's examples show that when a parameter is named, like VLEN, it's included. So for the given text, both VLEN and ELEN should be extracted.\n\nLet me check the constraints. For VLEN: must be power of two, >= ELEN, upper bound 2^16. For ELEN: must be power of two, >=8. Also, VLEN depends on ELEN. So in the YAML, the depends_on for VLEN would include ELEN being enabled, but in the text, there's no mention of that. Wait, the text is under \"Vector Extension Parameters\", so maybe both VLEN and ELEN are part of the Vector Extension. So their depends_on would be \"V extension enabled\".\n\nWait, the example 1's depends_on is \"V extension enabled\". So in this case, since both VLEN and ELEN are part of the Vector Extension, their depends_on should be that.\n\nSo the parameters would be:\n\n- VLEN: numeric, named, constraints as mentioned, depends on V extension.\n\n- ELEN: numeric, named, constraints as mentioned, depends on V extension.\n\nBut wait, the text says \"ELEN is the maximum size in bits of a vector element that any operation can produce or consume.\" So ELEN is part of the Vector Extension parameters. Therefore, both are parameters.\n\nNow, the user's text doesn't mention any implementation-defined or optional keywords, but the presence of \"must be\" here refers to constraints. The parameters are allowed to vary as long as they meet those constraints. So even though the text uses \"must be\", the parameters themselves are variable. Therefore, they are valid architectural parameters.\n\nSo the YAML should include both VLEN and ELEN as parameters. Let me structure each with their respective details.\n</think>\n\n```yaml\nparameters:\n  - name: VLEN\n    description: \"Number of bits in a single vector register\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= ELEN\"\n      - \"Must be <= 65536\"\n    depends_on:\n      - \"V extension enabled\"\n    textual_excerpt: \"VLEN must be a power of two and must be greater than or equal to ELEN. The specification sets an upper bound of 2^16 bits.\"\n    spec_section: \"Vector Extension Parameters\"\n  - name: ELEN\n    description: \"Maximum size in bits of a vector element that any operation can produce or consume\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Must be a power of 2\"\n      - \"Must be >= 8\"\n    depends_on:\n      - \"V extension enabled\"\n    textual_excerpt: \"ELEN must be a power of two and greater than or equal to 8.\"\n    spec_section: \"Vector Extension Parameters\"\n```",
+        "input_tokens": 930,
+        "output_tokens": 1162,
+        "total_tokens": 2092,
+        "latency_seconds": 3.3,
+        "error": null,
+        "extracted_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "qwen/qwen3-32b",
+        "display_name": "Alibaba Cloud Qwen3 32B",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "<think>\nOkay, let's tackle this. The user provided a specification text about the Hypervisor Extension's VSXL field. I need to extract any architectural parameters from it.\n\nFirst, the text mentions that when HSXLEN is 32, the VSXL field doesn't exist. When HSXLEN is 64, VSXL is in bits [6:5] and is WARL, controlling the effective XLEN for VS-mode. \n\nLooking for trigger keywords: \"does not exist\" and \"WARL\" (Write-Once, Read-Last). The VSXL field's presence and behavior depend on HSXLEN. Since HSXLEN is a parameter that can vary (as it's part of the RISC-V architecture), the VSXL field's existence and encoding are implementation-defined based on HSXLEN.\n\nThe VSXL field's encoding (bits [6:5]) and its WARL behavior are parameters. The effective XLEN for VS-mode is controlled by VSXL, which is implementation-defined. So, the effective XLEN is a parameter that depends on VSXL and HSXLEN.\n\nWait, the text says \"effective XLEN for VS-mode\" is controlled by VSXL. But the user's example shows that parameters are things that vary between implementations. Here, the effective XLEN is determined by the VSXL field, which itself is WARL. So the effective XLEN is a parameter because it's controlled by a WARL field. \n\nSo, the effective XLEN for VS-mode is an implementation-defined parameter. The VSXL field's presence and encoding depend on HSXLEN. But the user's text doesn't mention HSXLEN being a parameter; HSXLEN is part of the Hypervisor Extension's configuration. However, in the given text, the VSXL field's existence is conditional on HSXLEN. So the effective XLEN for VS-mode is a parameter that depends on VSXL and HSXLEN.\n\nWait, the text says \"VSXL is encoded in bits [6:5] and acts as a WARL field controlling the effective XLEN for VS-mode.\" So the effective XLEN is determined by the VSXL field, which is WARL. Since VSXL is WARL, its value can vary between implementations, making the effective XLEN an implementation-defined parameter. \n\nSo the parameter here is the effective XLEN for VS-mode. The constraints are that when HSXLEN is 32, VSXL doesn't exist, so effective XLEN is fixed. When HSXLEN is 64, VSXL is WARL, so the effective XLEN can vary. \n\nThe name of the parameter would be something like VS_MODE_EFFECTIVE_XLEN. The type is numeric, as it's a value. The category is configuration_dependent because it depends on HSXLEN and VSXL. The constraints are that when HSXLEN is 32, it's fixed, but when 64, it's WARL. The textual excerpt is the given text. \n\nSo the YAML entry should capture that the effective XLEN is a numeric parameter, depends on HSXLEN and VSXL, and has constraints based on HSXLEN's value.\n</think>\n\n```yaml\nparameters:\n  - name: VS_MODE_EFFECTIVE_XLEN\n    description: \"Effective XLEN for VS-mode when HSXLEN=64\"\n    type: numeric\n    category: configuration_dependent\n    constraints:\n      - \"Must be WARL (Write-Once, Read-Last) when HSXLEN=64\"\n      - \"Encoded in bits [6:5] of the control register\"\n      - \"Does not exist when HSXLEN=32\"\n    depends_on:\n      - \"HSXLEN=64\"\n      - \"VSXL field enabled\"\n    textual_excerpt: \"VSXL is encoded in bits [6:5] and acts as a WARL field controlling the effective XLEN for VS-mode\"\n    spec_section: \"Hypervisor Extension – VSXL field\"\n```",
+        "input_tokens": 895,
+        "output_tokens": 829,
+        "total_tokens": 1724,
+        "latency_seconds": 2.466,
+        "error": null,
+        "extracted_params": [
+          "VS_MODE_EFFECTIVE_XLEN"
+        ],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [
+          "VS_MODE_EFFECTIVE_XLEN"
+        ],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "qwen/qwen3-32b",
+        "display_name": "Alibaba Cloud Qwen3 32B",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "<think>\nOkay, let's see. The user provided a specification text about the CSR address space. The task is to extract architectural parameters based on the given guidelines.\n\nFirst, I need to check for trigger keywords like \"may\", \"optional\", etc. The text says, \"The standard RISC-V ISA sets aside a 12-bit encoding space...\". The key here is that it's the standard, which implies it's fixed. There's no mention of implementation-defined aspects or optional features here. \n\nThe section is labeled as \"CSR Address Space (Negative – no parameters expected)\", which suggests the user expects no parameters. Let me confirm. The text describes a fixed 12-bit space for CSRs, with the top two bits determining access type. Since these are standard and not variable between implementations, there's no parameter here. \n\nNo trigger words like \"may\" or \"implementation-defined\" are present. The constraints are fixed (12-bit, 4096 CSRs), so they don't qualify as parameters. Therefore, the correct output is an empty parameters list.\n</think>\n\n```yaml\nparameters: []\n# The 12-bit CSR address space and its encoding are fixed architectural constants with no implementation-defined variability.\n```",
+        "input_tokens": 921,
+        "output_tokens": 254,
+        "total_tokens": 1175,
+        "latency_seconds": 1.401,
+        "error": null,
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "qwen/qwen3-32b",
+        "display_name": "Alibaba Cloud Qwen3 32B",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "<think>\nOkay, let's tackle this. The user provided a specification text about the mcause register's reset value. The task is to extract architectural parameters.\n\nFirst, I need to check for trigger keywords. The text says \"implementation-defined\" and \"should indicate\". The key phrase here is \"implementation-defined\", which is one of the trigger keywords listed. \n\nNext, the context is the reset value of the mcause register. The parameter here is the value itself, which can vary between implementations. The description would be about what the value represents, like the cause of the reset. \n\nThe type is numeric because register values are numeric. The category is named since mcause is a named register. Constraints are that it should indicate the cause, but the exact value isn't fixed. The depends_on would be the mcause register existing, which is part of the Machine-Level ISA. \n\nI need to make sure it's architecturally visible. Since mcause is a CSR, its reset value is visible to software. Also, the value varies, so it's a parameter. \n\nCheck if there are other parameters. The text only mentions the reset value, so one parameter here. \n\nNow, structure the YAML. Name it MCAUSE_RESET_VALUE. The description is about the cause of the reset. Type is numeric. Constraints include indicating the cause, like power-on or watchdog. The textual excerpt is the exact quote from the spec. Section is Machine-Level ISA. \n\nNo other parameters here. Make sure to follow the format strictly. No markdown, just the YAML. Double-check for any mistakes. Looks good.\n</think>\n\n```yaml\nparameters:\n  - name: MCAUSE_RESET_VALUE\n    description: \"Reset value of the mcause register indicating the cause of reset\"\n    type: numeric\n    category: named\n    constraints:\n      - \"Should indicate the cause of the reset (e.g., power-on reset, watchdog timeout)\"\n    depends_on:\n      - \"mcause register exists\"\n    textual_excerpt: \"The reset value of the mcause register is implementation-defined. While the value is implementation-specific, it should indicate the cause of the reset (e.g., power-on reset, watchdog timeout).\"\n    spec_section: \"Machine-Level ISA – mcause reset value\"\n```",
+        "input_tokens": 883,
+        "output_tokens": 466,
+        "total_tokens": 1349,
+        "latency_seconds": 2.21,
+        "error": null,
+        "extracted_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "yaml_valid": true
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "qwen/qwen3-32b",
+        "display_name": "Alibaba Cloud Qwen3 32B",
+        "provider": "groq",
+        "category": "preview",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 1.279,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3-32b` in organization `org_01jw98b65tep6b4k2s2zqtvbe0` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5370, Requested 891. Please try again in 2.61s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.6667,
+      "avg_recall": 0.6667,
+      "avg_f1": 0.6667,
+      "total_latency_seconds": 16.045,
+      "avg_latency_seconds": 2.674,
+      "total_input_tokens": 4542,
+      "total_output_tokens": 4836,
+      "yaml_valid_rate": 0.8333,
+      "error_count": 1,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "nousresearch/hermes-3-llama-3.1-405b:free",
+    "display_name": "Nous Hermes 3 405B Instruct (free)",
+    "provider": "openrouter",
+    "category": "free",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "nousresearch/hermes-3-llama-3.1-405b:free",
+        "display_name": "Nous Hermes 3 405B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 4.789,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"nousresearch/hermes-3-llama-3.1-405b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "nousresearch/hermes-3-llama-3.1-405b:free",
+        "display_name": "Nous Hermes 3 405B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.892,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"nousresearch/hermes-3-llama-3.1-405b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "nousresearch/hermes-3-llama-3.1-405b:free",
+        "display_name": "Nous Hermes 3 405B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.014,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"nousresearch/hermes-3-llama-3.1-405b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "nousresearch/hermes-3-llama-3.1-405b:free",
+        "display_name": "Nous Hermes 3 405B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.429,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"nousresearch/hermes-3-llama-3.1-405b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "nousresearch/hermes-3-llama-3.1-405b:free",
+        "display_name": "Nous Hermes 3 405B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.471,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"nousresearch/hermes-3-llama-3.1-405b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "nousresearch/hermes-3-llama-3.1-405b:free",
+        "display_name": "Nous Hermes 3 405B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.187,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"nousresearch/hermes-3-llama-3.1-405b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.0,
+      "avg_recall": 0.0,
+      "avg_f1": 0.0,
+      "total_latency_seconds": 21.782,
+      "avg_latency_seconds": 3.63,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "yaml_valid_rate": 0.0,
+      "error_count": 6,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "google/gemma-3n-e2b-it:free",
+    "display_name": "Google Gemma 3n 2B (free)",
+    "provider": "openrouter",
+    "category": "free",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "google/gemma-3n-e2b-it:free",
+        "display_name": "Google Gemma 3n 2B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.792,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3n-e2b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "google/gemma-3n-e2b-it:free",
+        "display_name": "Google Gemma 3n 2B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.725,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3n-e2b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "google/gemma-3n-e2b-it:free",
+        "display_name": "Google Gemma 3n 2B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 4.285,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3n-e2b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "google/gemma-3n-e2b-it:free",
+        "display_name": "Google Gemma 3n 2B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.025,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3n-e2b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "google/gemma-3n-e2b-it:free",
+        "display_name": "Google Gemma 3n 2B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 2.929,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3n-e2b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "google/gemma-3n-e2b-it:free",
+        "display_name": "Google Gemma 3n 2B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 2.979,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-3n-e2b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.0,
+      "avg_recall": 0.0,
+      "avg_f1": 0.0,
+      "total_latency_seconds": 20.735,
+      "avg_latency_seconds": 3.456,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "yaml_valid_rate": 0.0,
+      "error_count": 6,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "qwen/qwen3-4b:free",
+    "display_name": "Qwen3 4B (free)",
+    "provider": "openrouter",
+    "category": "free",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "qwen/qwen3-4b:free",
+        "display_name": "Qwen3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 5.061,
+        "error": "HTTP 402: {\"error\":{\"message\":\"Provider returned error\",\"code\":402,\"metadata\":{\"raw\":\"{\\\"error\\\":\\\"API key USD spend limit exceeded. Your account may still have USD balance, but this API key has reached its configured USD spending limit.\\\"}\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "qwen/qwen3-4b:free",
+        "display_name": "Qwen3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.464,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-4b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "qwen/qwen3-4b:free",
+        "display_name": "Qwen3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 2.929,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-4b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "qwen/qwen3-4b:free",
+        "display_name": "Qwen3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 4.16,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-4b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "qwen/qwen3-4b:free",
+        "display_name": "Qwen3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.263,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-4b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "qwen/qwen3-4b:free",
+        "display_name": "Qwen3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.772,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-4b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.0,
+      "avg_recall": 0.0,
+      "avg_f1": 0.0,
+      "total_latency_seconds": 22.649,
+      "avg_latency_seconds": 3.775,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "yaml_valid_rate": 0.0,
+      "error_count": 6,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "google/gemma-3-12b-it:free",
+    "display_name": "Google Gemma 3 12B (free)",
+    "provider": "openrouter",
+    "category": "free",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "google/gemma-3-12b-it:free",
+        "display_name": "Google Gemma 3 12B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.236,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-12b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "google/gemma-3-12b-it:free",
+        "display_name": "Google Gemma 3 12B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 4.104,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-12b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "google/gemma-3-12b-it:free",
+        "display_name": "Google Gemma 3 12B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 4.696,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-12b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "google/gemma-3-12b-it:free",
+        "display_name": "Google Gemma 3 12B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.363,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-3-12b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "google/gemma-3-12b-it:free",
+        "display_name": "Google Gemma 3 12B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 2.919,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-3-12b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "google/gemma-3-12b-it:free",
+        "display_name": "Google Gemma 3 12B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 2.718,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-3-12b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.0,
+      "avg_recall": 0.0,
+      "avg_f1": 0.0,
+      "total_latency_seconds": 21.036,
+      "avg_latency_seconds": 3.506,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "yaml_valid_rate": 0.0,
+      "error_count": 6,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "meta-llama/llama-3.2-3b-instruct:free",
+    "display_name": "Meta Llama 3.2 3B Instruct (free)",
+    "provider": "openrouter",
+    "category": "free",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "meta-llama/llama-3.2-3b-instruct:free",
+        "display_name": "Meta Llama 3.2 3B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.199,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"meta-llama/llama-3.2-3b-instruct:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "meta-llama/llama-3.2-3b-instruct:free",
+        "display_name": "Meta Llama 3.2 3B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.568,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"meta-llama/llama-3.2-3b-instruct:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "meta-llama/llama-3.2-3b-instruct:free",
+        "display_name": "Meta Llama 3.2 3B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 2.929,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"meta-llama/llama-3.2-3b-instruct:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "meta-llama/llama-3.2-3b-instruct:free",
+        "display_name": "Meta Llama 3.2 3B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.183,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"meta-llama/llama-3.2-3b-instruct:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "meta-llama/llama-3.2-3b-instruct:free",
+        "display_name": "Meta Llama 3.2 3B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.009,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"meta-llama/llama-3.2-3b-instruct:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "meta-llama/llama-3.2-3b-instruct:free",
+        "display_name": "Meta Llama 3.2 3B Instruct (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.176,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"meta-llama/llama-3.2-3b-instruct:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Venice\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.0,
+      "avg_recall": 0.0,
+      "avg_f1": 0.0,
+      "total_latency_seconds": 19.064,
+      "avg_latency_seconds": 3.177,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "yaml_valid_rate": 0.0,
+      "error_count": 6,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "google/gemma-3-4b-it:free",
+    "display_name": "Google Gemma 3 4B (free)",
+    "provider": "openrouter",
+    "category": "free",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "google/gemma-3-4b-it:free",
+        "display_name": "Google Gemma 3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.349,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "google/gemma-3-4b-it:free",
+        "display_name": "Google Gemma 3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.951,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "google/gemma-3-4b-it:free",
+        "display_name": "Google Gemma 3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.576,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "google/gemma-3-4b-it:free",
+        "display_name": "Google Gemma 3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.518,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "google/gemma-3-4b-it:free",
+        "display_name": "Google Gemma 3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.803,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "google/gemma-3-4b-it:free",
+        "display_name": "Google Gemma 3 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.243,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3-4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.0,
+      "avg_recall": 0.0,
+      "avg_f1": 0.0,
+      "total_latency_seconds": 21.44,
+      "avg_latency_seconds": 3.573,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "yaml_valid_rate": 0.0,
+      "error_count": 6,
+      "snippets_tested": 6
+    }
+  },
+  {
+    "model_id": "google/gemma-3n-e4b-it:free",
+    "display_name": "Google Gemma 3n 4B (free)",
+    "provider": "openrouter",
+    "category": "free",
+    "notes": "",
+    "snippets": [
+      {
+        "snippet_id": "cache_management",
+        "snippet_title": "Cache Management Operations (Privileged Spec 19.3.1)",
+        "model_id": "google/gemma-3n-e4b-it:free",
+        "display_name": "Google Gemma 3n 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.299,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3n-e4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "CACHE_BLOCK_SIZE",
+          "CACHE_CAPACITY",
+          "CACHE_ORGANIZATION"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "vector_extension",
+        "snippet_title": "Vector Extension Parameters",
+        "model_id": "google/gemma-3n-e4b-it:free",
+        "display_name": "Google Gemma 3n 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.245,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3n-e4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ELEN",
+          "VLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ELEN",
+          "VLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "hypervisor_vsxl",
+        "snippet_title": "Hypervisor Extension – VSXL field",
+        "model_id": "google/gemma-3n-e4b-it:free",
+        "display_name": "Google Gemma 3n 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 5.045,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-3n-e4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "HSTATUS_VSXL"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "HSTATUS_VSXL"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "csr_negative",
+        "snippet_title": "CSR Address Space (Negative – no parameters expected)",
+        "model_id": "google/gemma-3n-e4b-it:free",
+        "display_name": "Google Gemma 3n 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.643,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-3n-e4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "mcause_reset",
+        "snippet_title": "Machine-Level ISA – mcause reset value",
+        "model_id": "google/gemma-3n-e4b-it:free",
+        "display_name": "Google Gemma 3n 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 3.428,
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-3n-e4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "MCAUSE_RESET_VALUE"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      },
+      {
+        "snippet_id": "asid",
+        "snippet_title": "Supervisor Extension – ASID",
+        "model_id": "google/gemma-3n-e4b-it:free",
+        "display_name": "Google Gemma 3n 4B (free)",
+        "provider": "openrouter",
+        "category": "free",
+        "response_text": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 2.725,
+        "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Developer instruction is not enabled for models/gemma-3n-e4b-it\\\",\\n    \\\"status\\\": \\\"INVALID_ARGUMENT\\\"\\n  }\\n}\\n\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false}},\"user_id\":\"user_2x0LdgrQTOtRuiWNWFA0oMMPGzz\"}",
+        "extracted_params": [],
+        "expected_params": [
+          "ASIDLEN"
+        ],
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [
+          "ASIDLEN"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "yaml_valid": false
+      }
+    ],
+    "aggregate": {
+      "avg_precision": 0.0,
+      "avg_recall": 0.0,
+      "avg_f1": 0.0,
+      "total_latency_seconds": 21.385,
+      "avg_latency_seconds": 3.564,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "yaml_valid_rate": 0.0,
+      "error_count": 6,
+      "snippets_tested": 6
+    }
+  }
+]
